@@ -1,0 +1,40 @@
+{
+  "name": "eur-and-k",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch --disable-warning=ExperimentalWarning --env-file-if-exists=boutique.env server/main.ts",
+    "dev:web": "vite",
+    "build": "tsc -b && vite build",
+    "start": "node --disable-warning=ExperimentalWarning --env-file-if-exists=boutique.env server/main.ts",
+    "demo": "node --disable-warning=ExperimentalWarning --env-file-if-exists=boutique.env scripts/demo.ts",
+    "mot-de-passe": "node --disable-warning=ExperimentalWarning --env-file-if-exists=boutique.env scripts/mot-de-passe.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@hono/node-server": "^2.1.11",
+    "hono": "^5.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

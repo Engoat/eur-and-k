@@ -1,0 +1,10 @@
+node_modules/
+dist/
+data/
+*.tsbuildinfo
+.env
+boutique.env
+!boutique.env.example
+.project-config.json
+.DS_Store
+Thumbs.db

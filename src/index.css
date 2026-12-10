@@ -1,0 +1,236 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/wdth-italic.css";
+@import "tailwindcss";
+
+@theme {
+  --color-marine: #0a326f;
+  --color-marine-deep: #071f47;
+  --color-action: #1262c4;
+  --color-action-press: #0d4f9f;
+  --color-ciel: #dceeff;
+  --color-ciel-soft: #eef6ff;
+  --color-encre: #0e1a2b;
+  --color-gris: #5b6678;
+  --color-trait: #c9d6e6;
+  --color-brique: #b8321a;
+  --color-pelouse: #1d7a46;
+
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 6.4vw, 5.25rem);
+  --text-display--line-height: 0.92;
+}
+
+@layer base {
+  html {
+    color: var(--color-encre);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-action);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--color-ciel);
+  }
+}
+
+@layer components {
+  /* The italic, slightly expanded heavy cut echoes the Eur and K wordmark. */
+  .titre {
+    font-style: italic;
+    font-weight: 820;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    color: var(--color-marine);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.35rem;
+    font-weight: 700;
+    font-stretch: 105%;
+    border-radius: 6px;
+    transition: background-color 0.15s, color 0.15s, transform 0.1s;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+  .btn-plein {
+    background: var(--color-action);
+    color: #fff;
+  }
+  .btn-plein:hover:not(:disabled) {
+    background: var(--color-action-press);
+  }
+  .btn-marine {
+    background: var(--color-marine);
+    color: #fff;
+  }
+  .btn-marine:hover:not(:disabled) {
+    background: var(--color-marine-deep);
+  }
+  .btn-contour {
+    border: 2px solid var(--color-marine);
+    color: var(--color-marine);
+  }
+  .btn-contour:hover:not(:disabled) {
+    background: var(--color-ciel-soft);
+  }
+  .btn-texte {
+    min-height: 2.5rem;
+    padding: 0 0.5rem;
+    color: var(--color-action);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /*
+   * Size chips are drawn as woven neck labels: a stitched inner border on a
+   * navy tab. Out-of-stock sizes keep their place but lose the stitching.
+   */
+  .etiquette {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.6rem;
+    font-weight: 750;
+    font-stretch: 110%;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--color-marine);
+    border: 2px solid var(--color-marine);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.12s, color 0.12s;
+  }
+  .etiquette::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px dashed currentColor;
+    border-radius: 2px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .etiquette:hover:not(:disabled) {
+    background: var(--color-ciel-soft);
+  }
+  .etiquette[aria-pressed="true"],
+  .etiquette[aria-checked="true"] {
+    background: var(--color-marine);
+    color: #fff;
+  }
+  .etiquette[aria-pressed="true"]::after,
+  .etiquette[aria-checked="true"]::after {
+    opacity: 0.6;
+  }
+  .etiquette:disabled {
+    cursor: not-allowed;
+    color: #9aa6b8;
+    border-color: #d5dde8;
+    text-decoration: line-through;
+  }
+  .etiquette:disabled::after {
+    display: none;
+  }
+  .etiquette-mini {
+    min-width: 2rem;
+    height: 1.6rem;
+    padding: 0 0.35rem;
+    font-size: 0.75rem;
+    border-width: 1.5px;
+    cursor: default;
+  }
+  .etiquette-mini::after {
+    inset: 2px;
+  }
+
+  .champ {
+    width: 100%;
+    min-height: 2.9rem;
+    padding: 0.55rem 0.8rem;
+    background: #fff;
+    border: 1.5px solid var(--color-trait);
+    border-radius: 6px;
+    color: var(--color-encre);
+  }
+  .champ:hover {
+    border-color: #9fb4cf;
+  }
+  .champ:focus {
+    outline: none;
+    border-color: var(--color-action);
+    box-shadow: 0 0 0 3px rgb(18 98 196 / 0.2);
+  }
+  .champ[aria-invalid="true"] {
+    border-color: var(--color-brique);
+  }
+
+  .libelle {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--color-encre);
+  }
+
+  .photo-maillot {
+    background: var(--color-ciel-soft);
+  }
+}
+
+/* The cart drawer is the one moving piece: it answers a click. */
+@keyframes tiroir {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes voile {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rebond {
+  40% {
+    transform: scale(1.25);
+  }
+}
+.tiroir {
+  animation: tiroir 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.voile {
+  animation: voile 0.2s ease-out;
+}
+.rebond {
+  animation: rebond 0.35s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
