@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore, type AnchorHTMLAttributes, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach(l => l());
@@ -11,9 +12,17 @@ function subscribe(l: () => void) {
 
 export function navigate(to: string, { replace = false } = {}) {
   if (to === location.pathname + location.search) return;
-  history[replace ? "replaceState" : "pushState"](null, "", to);
-  window.scrollTo(0, 0);
-  notify();
+  const go = () => {
+    history[replace ? "replaceState" : "pushState"](null, "", to);
+    window.scrollTo(0, 0);
+    flushSync(notify);
+  };
+  // between pages (not when a filter changes), the browser cross-fades, and a jersey photo
+  // grows from its card into the product page: they share a view-transition name
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const calme = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!replace && doc.startViewTransition && !calme) doc.startViewTransition(go);
+  else go();
 }
 
 export function useLocation() {

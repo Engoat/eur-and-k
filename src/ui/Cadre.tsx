@@ -69,9 +69,10 @@ function BoutonPanier() {
   const { count, setOpen, pulse } = useCart();
   return (
     <button
+      id="bouton-panier"
       type="button"
       onClick={() => setOpen(true)}
-      className="btn btn-marine shrink-0 px-4"
+      className="btn btn-marine shrink-0 rounded-full px-4"
       aria-label={`Ouvrir le panier, ${count} article${count > 1 ? "s" : ""}`}
     >
       <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
